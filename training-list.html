@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Training Programs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        /* Specific styles for the list page */
+        .list-container {
+            padding: 100px 50px 50px;
+            max-width: 900px;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .list-container h2 {
+            font-size: 2em;
+            color: #0099CC;
+            margin-bottom: 20px;
+        }
+        .training-list {
+            text-align: left;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .program-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            transition: box-shadow 0.3s;
+        }
+        .program-card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        .program-card h3 {
+            color: #FF5733;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        .program-card p {
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .program-card .tag {
+            display: inline-block;
+            background-color: #e6f7ff;
+            color: #007acc;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        #city-display {
+            color: #FF5733;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">DM: India</div>
+        <nav>
+            <a href="index.html#problem">The Problem</a>
+            <a href="index.html#solutions">Solutions</a>
+            <a href="index.html#ai-ers">AI Rescue</a>
+            <a href="index.html#get-involved">Act Now</a>
+        </nav>
+    </header>
+
+    <div class="list-container">
+        <h2>Available Training Programs Near <span id="city-display">[City Name]</span></h2>
+        <p>Based on your interest, here are the simulated local training programs currently accepting enrollments. A confirmation message has been sent to your mobile.</p>
+
+        <div id="training-output" class="training-list">
+            <div class="program-card">
+                <h3>Aapda Mitra Training Batch</h3>
+                <p><strong>Organizer:</strong> District Disaster Management Authority (DDMA)</p>
+                <p><strong>Location:</strong> Community Hall, Sector 15</p>
+                <p><strong>Duration:</strong> 15 Days (Weekend Classes)</p>
+                <span class="tag">SAR & First Aid</span>
+            </div>
+            
+            <div class="program-card">
+                <h3>Certified First Responder (CFR)</h3>
+                <p><strong>Organizer:</strong> St. John Ambulance Brigade</p>
+                <p><strong>Location:</strong> City College Auditorium</p>
+                <p><strong>Duration:</strong> 5 Days (Full-time)</p>
+                <span class="tag">First Aid & CPR</span>
+            </div>
+            
+            <div class="program-card">
+                <h3>Emergency Radio Operations Workshop</h3>
+                <p><strong>Organizer:</strong> Local Ham Radio Club</p>
+                <p><strong>Location:</strong> Technical Institute, Workshop B</p>
+                <p><strong>Duration:</strong> 2 Days (Basics)</p>
+                <span class="tag">Communications</span>
+            </div>
+             <div class="program-card">
+                <h3>Urban Search and Rescue Basics</h3>
+                <p><strong>Organizer:</strong> Fire & Emergency Services</p>
+                <p><strong>Location:</strong> State Fire Academy Grounds</p>
+                <p><strong>Duration:</strong> 1 Week</p>
+                <span class="tag">SAR</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript to pull the city name from the URL and display it
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const city = params.get('city'); 
+            const cityDisplay = document.getElementById('city-display');
+
+            if (city) {
+                // Capitalize the first letter of the city for neat display
+                cityDisplay.textContent = city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+            } else {
+                cityDisplay.textContent = "Your Area"; // Fallback if no city is found
+            }
+        });
+    </script>
+</body>
+</html>

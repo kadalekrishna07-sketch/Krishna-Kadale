@@ -1,0 +1,226 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Response India: Bridging the Gap</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20n6a9K5122X+8o1T346QkC5eYwYy7fK+M4t9T6R0bA="
+     crossorigin=""></script>
+    </head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">DM: India</div>
+        <nav>
+            <a href="#problem">The Problem</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#ai-ers">AI Rescue</a>
+            <a href="#impact">Impact</a>
+            <a href="#report-disaster">Report</a> 
+            <a href="#get-involved">Act Now</a>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="animated-headline">SLOW RESPONSE, HIGH COST.</h1> 
+            <h2>Bridging the Gap in India's Disaster Relay Mechanisms</h2>
+            <p>Inadequate communication and coordination systems often turn natural hazards into devastating catastrophes. We explore the critical failures and propose actionable solutions for a resilient India.</p>
+            <a href="#problem" class="cta-button">EXPLORE THE CHALLENGE &darr;</a>
+        </div>
+    </section>
+
+    <section id="problem" class="problem-section">
+        <h3 class="animate-on-scroll fade-up">The Critical Communication Breakdown</h3>
+        <p class="animate-on-scroll fade-up description-text">The core issue lies not in the lack of information, but in the **delay, distortion, and misdirection** of critical alerts and response directives across the chain.</p>
+
+        <div class="problem-points-grid">
+            <div class="problem-point animate-on-scroll slide-left">
+                <h4>🔴 The Time Lag Challenge</h4>
+                <p>The first 72 hours are crucial. Slow mobilization of the National Disaster Response Force (NDRF) or local resources due to bureaucratic hurdles, poor logistics planning, and traffic severely limits life-saving efforts.</p>
+            </div>
+            <div class="problem-point animate-on-scroll fade-up">
+                <h4>🛜 Broken Relay Mechanisms</h4>
+                <p>Post-disaster infrastructure failure (power, cellular towers) cuts off last-mile connectivity. There is a lack of reliable, standardized, off-grid communication systems to relay messages between local authorities and central command.</p>
+                
+            </div>
+            <div class="problem-point animate-on-scroll slide-right">
+                <h4>🤝 Inter-Agency Friction</h4>
+                <p>Poor standardization and coordination between state agencies, police, military, NGOs, and community groups lead to duplicated efforts in some areas and complete neglect in others. There is no single, unified command structure.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="solutions" class="solutions-section">
+        <h3 class="animate-on-scroll fade-up">🎯 Proposed Solutions for Resilience</h3>
+        <p class="animate-on-scroll fade-up description-text">By leveraging technology and strengthening community ties, we can build a faster, more effective response system.</p>
+
+        <div class="solution-cards-container">
+            <div class="solution-card animate-on-scroll slide-right delay-1">
+                <h4>🛰️ Tech-Enabled Early Warning</h4>
+                <ul>
+                    <li>Satellite Imagery: Real-time data for damage assessment.</li>
+                    <li>IoT Sensors: Automated river/rainfall monitoring.</li>
+                    <li>SMS & Radio Broadcasts: Mandatory redundancy for last-mile alerts.</li>
+                </ul>
+            </div>
+            <div class="solution-card animate-on-scroll slide-right delay-2">
+                <h4>🔗 Unified Command Platform</h4>
+                <ul>
+                    <li>Interoperable Software: Single platform for all response agencies (NDRF, State Police, Local Admin).</li>
+                    <li>Geo-Tagging: Real-time location sharing of resources (ambulances, equipment).</li>
+                    <li>Mandatory Joint Drills: Quarterly simulations across all participating bodies.</li>
+                </ul>
+                
+            </div>
+            <div class="solution-card animate-on-scroll slide-right delay-3">
+                <h4>🏘️ Local Capacity Building</h4>
+                <ul>
+                    <li>Community Task Forces: Trained local volunteers (Aapda Mitra) with basic first aid and rescue skills.</li>
+                    <li>Equipment Caches: Pre-positioned supply depots in high-risk zones.</li>
+                    <li>Ham Radio Networks: Trained operators for reliable, off-grid communication.</li>
+                </ul>
+            </div>
+        </div>
+        <a href="#ai-ers" class="cta-button animate-on-scroll fade-up delay-4">SEE THE AI RESCUE SYSTEM IN ACTION</a>
+    </section>
+
+    <section id="ai-ers" class="ai-ers-section">
+        <h3 class="animate-on-scroll fade-up">🚨 AI-ERS: Real-Time Guided Rescue</h3>
+        <p class="animate-on-scroll fade-up description-text">Leveraging AI and GPS for immediate, personalized safety guidance during a disaster. This system analyzes threat data and guides individuals to the nearest safe zone.</p>
+
+        <div class="ai-interface-container animate-on-scroll fade-up delay-1">
+            
+            <div class="tracking-map">
+                <h4>🔴 Live Tracking & Safe Route (Interactive Map)</h4>
+                <div id="map-placeholder">
+                    <p class="map-text">Click 'ACTIVATE GPS' to load your location and suggested safe route.</p>
+                </div>
+                <button id="activate-gps-btn" class="cta-button">ACTIVATE GPS & FIND SHELTER</button>
+            </div>
+
+            <div class="ai-guidance-box">
+                <h4>🤖 AI Guidance Console</h4>
+                <div id="guidance-output">
+                    <p>Instructions will appear here once GPS is activated. The AI console integrates real-time weather, structural integrity reports, and traffic data to generate the most reliable path.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-system-details animate-on-scroll fade-up delay-2">
+            <h4>How the AI-ERS Works</h4>
+            <div class="detail-cards-grid">
+                <div class="detail-card">
+                    <h5>1. Data Fusion</h5>
+                    <p>Combines satellite data, hazard alerts, ground reports, and local road maps (GIS) to assess risk levels.</p>
+                </div>
+                <div class="detail-card">
+                    <h5>2. Route Optimization</h5>
+                    <p>Uses algorithms to find the quickest path, actively avoiding flooded areas, damaged bridges, or active landslide zones.</p>
+                </div>
+                <div class="detail-card">
+                    <h5>3. High-Level Instructions</h5>
+                    <p>Provides clear, step-by-step guidance, including nearby known shelters and medical points, accessible even on low bandwidth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="impact" class="impact-stats-section">
+        <h3 class="animate-on-scroll fade-up">The Human Cost of Inaction</h3>
+        <p class="animate-on-scroll fade-up description-text">Every minute of response delay impacts lives. The lack of proper relay mechanisms translates directly into tangible losses.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-box animate-on-scroll fade-up delay-1">
+                <span class="stat-number" data-target="70">0</span>%
+                <h4>Response Time Increase</h4>
+                <p>The estimated increase in emergency response time in rural areas due to poor communication infrastructure.</p>
+            </div>
+            <div class="stat-box animate-on-scroll fade-up delay-2">
+                <span class="stat-number" data-target="15000">0</span>+
+                <h4>Annual Loss of Life</h4>
+                <p>Average estimated number of lives lost annually in India due to natural and human-induced disasters (NDMA data).</p>
+            </div>
+            <div class="stat-box animate-on-scroll fade-up delay-3">
+                <span class="stat-number" data-target="2">0</span> Billion USD
+                <h4>Economic Damage per Year</h4>
+                <p>Estimated average economic damage caused by floods and storms alone, often exacerbated by slow aid delivery.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="report-disaster" class="report-section">
+        <h3 class="animate-on-scroll fade-up">Send a Critical Report to the Command Center</h3>
+        <p class="animate-on-scroll fade-up description-text">Your report provides real-time ground intelligence. Please be concise, accurate, and include images if safe to do so.</p>
+
+        <form id="disaster-report-form" class="report-form animate-on-scroll fade-up delay-1">
+            <div class="form-group">
+                <label for="disaster-type">Type of Disaster/Hazard:</label>
+                <select id="disaster-type" name="disaster-type" required>
+                    <option value="">-- Select Type --</option>
+                    <option value="flood">Severe Flooding</option>
+                    <option value="building">Building Collapse/Damage</option>
+                    <option value="fire">Large Fire Incident</option>
+                    <option value="road">Road/Bridge Damage (Impassable)</option>
+                    <option value="medical">Urgent Medical Emergency (Mass Casualty)</option>
+                    <option value="other">Other (Describe below)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Detailed Description of Situation:</label>
+                <textarea id="description" name="description" rows="4" placeholder="Briefly describe the severity, number of people affected (if any), and immediate dangers." required></textarea>
+            </div>
+
+            <div class="form-group file-group">
+                <label for="image-upload">Upload Supporting Image(s):</label>
+                <input type="file" id="image-upload" name="image-upload" accept="image/*" multiple>
+                <small>Max 3 images (Simulated Upload)</small>
+            </div>
+
+            <div class="form-group">
+                <label for="location-details">Current Location/Landmark:</label>
+                <input type="text" id="location-details" name="location-details" placeholder="e.g., Near City Hall, Beside collapsed bridge on NH-44" required>
+                <small>Real GPS coordinates will be attached automatically upon submission.</small>
+            </div>
+
+            <button type="submit" class="cta-button report-button">SUBMIT EMERGENCY REPORT</button>
+            <p id="report-message" class="message-status"></p>
+        </form>
+    </section>
+
+    <section id="get-involved" class="get-involved-section">
+        <h3 class="animate-on-scroll fade-up">Act Now: Be a Part of the Solution</h3>
+        <div class="action-cards-grid">
+            <div class="action-card animate-on-scroll slide-left delay-1">
+                <h4>📚 Educate & Advocate</h4>
+                <p>Share these insights with local leaders and community groups. Advocate for the adoption of modern, resilient communication technology in your district's disaster plan.</p>
+                <a href="policy-brief.html" target="_blank" class="action-link">Download Policy Brief &rarr;</a>
+            </div>
+            <div class="action-card animate-on-scroll fade-up delay-2">
+                <h4>🤝 Volunteer & Train</h4>
+                <p>Join the Aapda Mitra scheme or a local NGO that focuses on disaster preparedness. Training in basic search & rescue and first aid is invaluable.</p>
+                <a href="training-form.html" target="_blank" class="action-link">Find a Local Training Program &rarr;</a> 
+            </div>
+            <div class="action-card animate-on-scroll slide-right delay-3">
+                <h4>💰 Donate to Resilience</h4>
+                <p>Support organizations focused on providing off-grid communication hardware (like satellite phones and ham radio equipment) to first responders in vulnerable areas.</p>
+                <a href="#" class="action-link">Support Verified NGOs &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Disaster Management Initiative India. | Designed for awareness and action.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Local Training - Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        /* Specific styles for the form page */
+        .training-container {
+            padding: 100px 50px 50px; /* Space below fixed header */
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .training-container h2 {
+            font-size: 2em;
+            color: #FF5733;
+            margin-bottom: 20px;
+        }
+        .training-form {
+            text-align: left;
+            margin-top: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .training-form input[type="text"],
+        .training-form input[type="tel"],
+        .training-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1em;
+        }
+        .training-button {
+            width: 100%;
+            margin-top: 20px;
+            background-color: #0099CC;
+        }
+        .training-button:hover {
+            background-color: #0077A0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">DM: India</div>
+        <nav>
+            <a href="index.html#problem">The Problem</a>
+            <a href="index.html#solutions">Solutions</a>
+            <a href="index.html#ai-ers">AI Rescue</a>
+            <a href="index.html#get-involved">Act Now</a>
+        </nav>
+    </header>
+
+    <div class="training-container">
+        <h2>Find Local Disaster Training Programs 🤝</h2>
+        <p>Please enter your details so we can match you with the nearest training centers and available courses (Aapda Mitra, First Aid, SAR).</p>
+
+        <form id="local-training-form" class="training-form" action="training-list.html" method="GET">
+            
+            <div class="form-group">
+                <label for="user-name">Full Name:</label>
+                <input type="text" id="user-name" name="name" required placeholder="Your Name">
+            </div>
+
+            <div class="form-group">
+                <label for="mobile-number">Mobile Number:</label>
+                <input type="tel" id="mobile-number" name="mobile" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
+            </div>
+
+            <div class="form-group">
+                <label for="city">Your City/District:</label>
+                <input type="text" id="city" name="city" required placeholder="e.g., Mumbai, Pune, Chennai">
+            </div>
+
+            <div class="form-group">
+                <label for="interest">Primary Area of Interest:</label>
+                <select id="interest" name="interest" required>
+                    <option value="first-aid">Basic First Aid & CPR</option>
+                    <option value="sar">Search and Rescue (SAR)</option>
+                    <option value="comms">Emergency Communications (Ham Radio)</option>
+                    <option value="mitra">Aapda Mitra (NDRF Volunteer)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="cta-button training-button">Find Programs Near Me</button>
+        </form>
+    </div>
+
+</body>
+</html>
